@@ -1,0 +1,94 @@
+---
+const valores = [
+  {
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>`,
+    titulo: 'Tecnología en la nube',
+    descripcion: 'Accede a tus estados financieros, facturas y declaraciones en cualquier momento desde tu celular o computadora. Cero papeles, cero desorden.',
+    tag: 'Acceso 24/7',
+  },
+  {
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+    titulo: 'Respuesta en 4 horas',
+    descripcion: 'Sabemos que los negocios no esperan. Cuando tienes una duda urgente sobre el SAT o una decisión importante, respondemos rápido, no en días.',
+    tag: 'Días hábiles',
+  },
+  {
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`,
+    titulo: 'Visión estratégica',
+    descripcion: 'No solo registramos lo que ya pasó. Analizamos tu situación fiscal, identificamos oportunidades de ahorro y te ayudamos a tomar mejores decisiones financieras.',
+    tag: 'Orientado a resultados',
+  },
+  {
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+    titulo: 'Cumplimiento garantizado',
+    descripcion: 'Nos responsabilizamos de que tu empresa esté siempre al corriente con el SAT, IMSS e INFONAVIT. Sin sorpresas, sin multas por nuestra parte.',
+    tag: 'Tranquilidad total',
+  },
+];
+---
+
+<section class="relative py-24 bg-navy noise overflow-hidden" aria-labelledby="valor-heading">
+  <!-- Background accents -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-px h-full bg-sky/10"></div>
+    <div class="absolute top-0 right-1/4 w-px h-full bg-sky/10"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full opacity-5"
+      style="background: radial-gradient(circle, #2D9CDB, transparent 70%);">
+    </div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+    <!-- Header -->
+    <div class="grid lg:grid-cols-2 gap-10 mb-16 items-end">
+      <div class="reveal">
+        <p class="text-sky text-xs font-semibold tracking-widest uppercase mb-4">¿Por qué nosotros?</p>
+        <h2 id="valor-heading" class="font-display text-4xl lg:text-5xl text-white font-bold leading-tight">
+          No somos solo contadores.<br/>
+          <span class="text-ember">Somos tu socio</span><br/>
+          estratégico.
+        </h2>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="text-white/55 text-lg leading-relaxed">
+          Cualquier contador puede registrar tus ingresos. Nosotros vamos más allá:
+          usamos la contabilidad como herramienta para que tu empresa sea más rentable,
+          más ordenada y más competitiva.
+        </p>
+      </div>
+    </div>
+
+    <!-- Values grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {valores.map((v, i) => (
+        <div class={`reveal reveal-delay-${i + 1} group bg-white/6 hover:bg-white/10 border border-white/10 hover:border-sky/30 rounded-2xl p-6 transition-all duration-300`}>
+          <!-- Icon -->
+          <div class="inline-flex items-center justify-center w-12 h-12 bg-sky/15 text-sky rounded-xl mb-5 group-hover:bg-sky/25 transition-colors">
+            <Fragment set:html={v.icon} />
+          </div>
+
+          <!-- Tag -->
+          <div class="inline-flex mb-3">
+            <span class="text-sky/80 text-xs font-medium tracking-wide">{v.tag}</span>
+          </div>
+
+          <h3 class="text-white font-semibold text-lg mb-3 leading-snug font-display">{v.titulo}</h3>
+          <p class="text-white/50 text-sm leading-relaxed">{v.descripcion}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA bar -->
+    <div class="mt-14 bg-white/5 border border-white/10 rounded-2xl px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+      <div>
+        <p class="text-white font-semibold text-lg">¿Listo para conocernos?</p>
+        <p class="text-white/50 text-sm mt-1">Primera consultoría sin costo y sin compromiso.</p>
+      </div>
+      <a
+        href="#contacto"
+        class="flex-shrink-0 bg-ember hover:bg-ember-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-ember/25 text-sm"
+      >
+        Agenda ahora →
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,107 @@
+---
+const servicios = [
+  {
+    numero: '01',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+    titulo: 'Contabilidad Mensual',
+    descripcion: 'Registro de ingresos y egresos, conciliaciones bancarias, estados financieros mensuales y declaraciones al SAT. Todo al corriente, sin que tengas que preocuparte.',
+    incluye: ['Declaración mensual ISR e IVA', 'Estados financieros', 'Conciliación bancaria', 'CFDI de nómina'],
+    acento: 'border-sky',
+    iconBg: 'bg-sky/10 text-sky',
+  },
+  {
+    numero: '02',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`,
+    titulo: 'Estrategia Fiscal',
+    descripcion: 'Diseñamos estructuras legales que reducen tu carga fiscal sin riesgos. Planeamos tu año fiscal para que pagues solo lo que debes, con total cumplimiento.',
+    incluye: ['Planeación fiscal anual', 'Estructuras societarias', 'Deducciones optimizadas', 'Defensa ante el SAT'],
+    acento: 'border-ember',
+    iconBg: 'bg-ember/10 text-ember',
+  },
+  {
+    numero: '03',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+    titulo: 'Nóminas',
+    descripcion: 'Cálculo preciso de sueldos, timbrado de CFDI de nómina, cálculo de cuotas IMSS e INFONAVIT y entero de impuestos. Cero errores, cero retrasos.',
+    incluye: ['Cálculo y timbrado de nómina', 'Liquidaciones y finiquitos', 'IMSS e INFONAVIT', 'CFDI nómina'],
+    acento: 'border-emerald-500',
+    iconBg: 'bg-emerald-50 text-emerald-600',
+  },
+  {
+    numero: '04',
+    icon: `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`,
+    titulo: 'Consultoría Empresarial',
+    descripcion: 'Análisis financiero profundo, proyecciones de crecimiento y asesoría estratégica para que tomes decisiones con información real, no intuición.',
+    incluye: ['Análisis de rentabilidad', 'Proyecciones financieras', 'KPIs y dashboards', 'Estrategia de crecimiento'],
+    acento: 'border-purple-500',
+    iconBg: 'bg-purple-50 text-purple-600',
+  },
+];
+---
+
+<section class="py-24 bg-white" id="servicios" aria-labelledby="servicios-heading">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+      <div class="max-w-xl reveal">
+        <p class="text-sky text-xs font-semibold tracking-widest uppercase mb-4">Lo que hacemos</p>
+        <h2 id="servicios-heading" class="font-display text-4xl lg:text-5xl text-navy font-bold leading-tight">
+          Servicios diseñados para<br/>
+          <span class="text-ink">empresas que crecen</span>
+        </h2>
+      </div>
+      <p class="text-ink/55 text-base max-w-sm leading-relaxed reveal reveal-delay-1">
+        Cada servicio está pensado para quitarte una carga de encima y darte visibilidad total de tu negocio.
+      </p>
+    </div>
+
+    <!-- Services grid -->
+    <div class="grid md:grid-cols-2 gap-6">
+      {servicios.map((s, i) => (
+        <div class={`reveal reveal-delay-${i + 1} group relative bg-white border-2 ${s.acento} border-opacity-0 hover:border-opacity-100 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden`}
+          style={`--tw-border-opacity: 0;`}>
+          <!-- Top row -->
+          <div class="flex items-start justify-between mb-6">
+            <div class={`inline-flex items-center justify-center w-14 h-14 ${s.iconBg} rounded-xl transition-transform group-hover:scale-110 duration-300`}>
+              <Fragment set:html={s.icon} />
+            </div>
+            <span class="font-display font-bold text-5xl text-ink/[0.06] leading-none select-none">{s.numero}</span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl text-ink mb-3">{s.titulo}</h3>
+          <p class="text-ink/60 text-sm leading-relaxed mb-6">{s.descripcion}</p>
+
+          <!-- Includes -->
+          <div class="space-y-2">
+            {s.incluye.map(item => (
+              <div class="flex items-center gap-2.5">
+                <div class="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-2.5 h-2.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <span class="text-ink/70 text-sm">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTA link -->
+          <a href="#contacto" class="inline-flex items-center gap-1.5 text-navy text-sm font-semibold mt-7 hover:gap-2.5 transition-all group-hover:text-sky">
+            Solicitar información
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+
+          <!-- Border on hover via pseudo element workaround -->
+          <div class={`absolute inset-0 rounded-2xl border-2 ${s.acento} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom note -->
+    <p class="text-center text-ink/40 text-sm mt-12 reveal">
+      ¿Necesitas un servicio específico? <a href="#contacto" class="text-navy underline underline-offset-2 hover:text-sky transition-colors">Cuéntanos tu caso →</a>
+    </p>
+  </div>
+</section>

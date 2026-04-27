@@ -1,0 +1,192 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalURL?: string;
+}
+const {
+  title = 'ContaEstrategia | Contador en Línea México — Despacho Contable CDMX',
+  description = 'Despacho contable digital en CDMX. Contabilidad para empresas, estrategia fiscal México, nóminas IMSS y cumplimiento SAT. Paga menos impuestos, legalmente. ¡Consultoría gratis!',
+  canonicalURL = 'https://www.contaestrategia.mx/',
+} = Astro.props;
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "AccountingService"],
+      "@id": "https://www.contaestrategia.mx/#business",
+      "name": "ContaEstrategia",
+      "description": "Despacho contable digital especializado en contabilidad para empresas, estrategia fiscal, nóminas IMSS y cumplimiento SAT en México.",
+      "url": "https://www.contaestrategia.mx/",
+      "logo": "https://www.contaestrategia.mx/favicon.svg",
+      "image": "https://www.contaestrategia.mx/og-image.jpg",
+      "telephone": "+52-55-5000-0000",
+      "email": "hola@contaestrategia.mx",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ciudad de México",
+        "addressRegion": "CDMX",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.4326,
+        "longitude": -99.1332
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "México"
+      },
+      "priceRange": "$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios Contables",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contabilidad Mensual" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estrategia Fiscal" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nóminas IMSS INFONAVIT" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoría Empresarial" } }
+        ]
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "87"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.contaestrategia.mx/#website",
+      "url": "https://www.contaestrategia.mx/",
+      "name": "ContaEstrategia",
+      "description": "Despacho contable digital — contador en línea México",
+      "inLanguage": "es-MX"
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="ContaEstrategia" />
+    <meta name="keywords" content="contador en línea México, despacho contable CDMX, contabilidad para empresas, estrategia fiscal México, contador SAT, nóminas IMSS, contabilidad en la nube" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://www.contaestrategia.mx/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ContaEstrategia — Despacho contable digital México" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="ContaEstrategia" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://www.contaestrategia.mx/og-image.jpg" />
+    <meta name="twitter:image:alt" content="ContaEstrategia — Despacho contable digital México" />
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-cream text-ink font-sans antialiased overflow-x-hidden">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Scroll-triggered reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Noise texture overlay */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.06;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #F8FAFC; }
+  ::-webkit-scrollbar-thumb { background: #1E3A5F; border-radius: 3px; }
+
+  /* Shared form field style — avoids repeating 8-class string across every input */
+  .form-field {
+    @apply w-full border border-ink/15 rounded-xl px-4 py-3 text-sm text-ink placeholder-ink/30
+           focus:outline-none focus:border-sky focus:ring-2 focus:ring-sky/15 transition-all bg-white;
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>

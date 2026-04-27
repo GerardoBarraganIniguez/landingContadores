@@ -1,0 +1,110 @@
+---
+---
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 h-18 flex items-center justify-between py-4" aria-label="Navegación principal">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-8 h-8 relative">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <rect width="32" height="32" rx="4" fill="#1E3A5F" class="group-hover:fill-navy-light transition-colors"/>
+          <path d="M6 9h12M6 16h8M6 23h12" stroke="#F4A261" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="23" cy="23" r="5.5" fill="#2D9CDB"/>
+          <path d="M21 23l1.5 1.5L25.5 21" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="font-display font-bold text-xl tracking-tight" id="logo-text"><span id="logo-conta">Conta</span><span id="logo-est">Estrategia</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#servicios" class="nav-link text-sm font-medium transition-colors">Servicios</a>
+      <a href="#nosotros" class="nav-link text-sm font-medium transition-colors">Nosotros</a>
+      <a href="#testimonios" class="nav-link text-sm font-medium transition-colors">Clientes</a>
+      <a
+        href="#contacto"
+        class="bg-ember hover:bg-ember-dark text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-ember/25 hover:-translate-y-0.5"
+      >
+        Consultoría Gratis
+      </a>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 text-white transition-colors duration-300" aria-label="Menú">
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-navy/10 px-6 py-4 flex flex-col gap-4 shadow-lg">
+    <a href="#servicios" class="text-sm font-medium text-ink/70">Servicios</a>
+    <a href="#nosotros" class="text-sm font-medium text-ink/70">Nosotros</a>
+    <a href="#testimonios" class="text-sm font-medium text-ink/70">Clientes</a>
+    <a href="#contacto" class="bg-ember text-white text-sm font-semibold px-5 py-3 rounded-lg text-center">Consultoría Gratis</a>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function applyScrollState(scrolled: boolean) {
+    if (scrolled) {
+      navbar?.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-navy/10');
+      navbar?.setAttribute('data-scrolled', '');
+    } else {
+      navbar?.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-navy/10');
+      navbar?.removeAttribute('data-scrolled');
+    }
+  }
+
+  let isScrolled = window.scrollY > 30;
+  applyScrollState(isScrolled);
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 30;
+    if (scrolled === isScrolled) return;
+    isScrolled = scrolled;
+    applyScrollState(isScrolled);
+  }, { passive: true });
+
+  // Mobile toggle
+  mobileBtn?.addEventListener('click', () => {
+    const isOpen = !mobileMenu?.classList.contains('hidden');
+    mobileMenu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    });
+  });
+</script>
+
+<style>
+  /* Transparente sobre hero navy: todo claro */
+  #logo-conta  { color: #ffffff; transition: color 0.3s ease; }
+  #logo-est    { color: #F4A261; transition: color 0.3s ease; }
+  #mobile-menu-btn { color: #ffffff; transition: color 0.3s ease; }
+  .nav-link    { color: rgba(255,255,255,0.75); }
+  .nav-link:hover { color: #ffffff; }
+
+  /* Scrolled: fondo blanco, colores oscuros */
+  #navbar[data-scrolled] #logo-conta  { color: #1E3A5F; }
+  #navbar[data-scrolled] #logo-est    { color: #2D9CDB; }
+  #navbar[data-scrolled] #mobile-menu-btn { color: #1E3A5F; }
+  #navbar[data-scrolled] .nav-link    { color: rgba(26,26,46,0.7); }
+  #navbar[data-scrolled] .nav-link:hover { color: #1E3A5F; }
+</style>
